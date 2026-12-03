@@ -19,8 +19,13 @@ def check_availability(room, start, duration_min, now=None, bookings=None, block
 
     if start <= now:
         return False, "Start time must be in the future."
-    if duration_min <= 0 or duration_min > MAX_DURATION_MIN:
-        return False, "Invalid duration."
+    if duration_min <= 0:
+        return False, "Duration must be greater than 0 minutes."
+    if duration_min > MAX_DURATION_MIN:
+        return False, (
+            f"Duration of {duration_min} minutes exceeds the maximum of "
+            f"{MAX_DURATION_MIN} minutes. Please choose {MAX_DURATION_MIN} minutes or less."
+        )
     if room in blocked:
         return False, f"Room {room} is blocked and unavailable."
     end = start + timedelta(minutes=duration_min)
